@@ -1,12 +1,11 @@
 "use server";
 
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { loginSchema } from "@/lib/validation/auth";
-import { safeNextPath } from "@/lib/safe-redirect";
 import { checkRateLimit, rateLimitMessage } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/request-ip";
+import { redirectAfterSignIn } from "./redirect-after-sign-in";
 
 // Password guessing. Two keys because each closes the other's gap:
 //   per IP    — one client trying many accounts
@@ -56,30 +55,5 @@ export async function loginAction(
     return { ok: false, error: "Wrong email or password." };
   }
 
-  // If the user arrived at /login from a protected route, honour that
-  // destination. Otherwise pick a sensible default based on onboarding state.
-  // "/" counts as no preference, so it falls through to the onboarding-
-  // aware default below.
-  const safeNext = safeNextPath(formData.get("next"));
-  const explicitNext = safeNext && safeNext !== "/" ? safeNext : null;
-
-  if (explicitNext) redirect(explicitNext);
-
-  const userId = signInData.user?.id;
-  if (userId) {
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("username, display_name, signature_lenses")
-      .eq("id", userId)
-      .maybeSingle();
-
-    const onboarded =
-      profile &&
-      !!profile.display_name &&
-      (profile.signature_lenses ?? []).length > 0;
-
-    redirect(onboarded && profile ? `/${profile.username}` : "/onboarding");
-  }
-
-  redirect("/");
+  return redirectAfterSignIn(supabase, signInData.user?.id, formData.get("next"));
 }

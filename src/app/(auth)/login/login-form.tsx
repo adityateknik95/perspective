@@ -12,13 +12,15 @@ import { Label } from "@/components/ui/label";
 import { FieldError } from "@/components/ui/field-error";
 import { GoogleButton } from "@/components/auth/google-button";
 import { loginAction } from "./actions";
+import { CodeSignIn } from "./code-sign-in";
 
 interface LoginFormProps {
   next?: string;
   oauthError?: string;
+  signedOutEverywhere?: boolean;
 }
 
-export function LoginForm({ next, oauthError }: LoginFormProps) {
+export function LoginForm({ next, oauthError, signedOutEverywhere }: LoginFormProps) {
   // Validated here too (not just in the action / callback) because this
   // value is forwarded into the Google OAuth redirect.
   const nextUrl = safeNextPath(next) ?? "/";
@@ -27,10 +29,13 @@ export function LoginForm({ next, oauthError }: LoginFormProps) {
     oauthError ? "Sign-in failed. Try again." : null,
   );
 
+  const [method, setMethod] = useState<"password" | "code">("password");
+
   const {
     register,
     handleSubmit,
     setError,
+    getValues,
     formState: { errors },
   } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
@@ -66,6 +71,11 @@ export function LoginForm({ next, oauthError }: LoginFormProps) {
         <h1 className="font-display text-display-md text-ink">
           Welcome back<span className="italic">.</span>
         </h1>
+        {signedOutEverywhere && (
+          <p role="status" className="mt-3 font-mono text-meta-sm uppercase text-ink-muted">
+            You&apos;ve been signed out on all devices.
+          </p>
+        )}
       </div>
 
       <GoogleButton next={nextUrl}>Sign in with Google</GoogleButton>
@@ -78,62 +88,84 @@ export function LoginForm({ next, oauthError }: LoginFormProps) {
         <hr className="flex-1 border-rule" />
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-        <div>
-          <Label htmlFor="email">Email</Label>
-          <Input
-            id="email"
-            type="email"
-            autoComplete="email"
-            invalid={!!errors.email}
-            aria-describedby={errors.email ? "email-error" : undefined}
-            {...register("email")}
-          />
-          <FieldError id="email-error" message={errors.email?.message} />
-        </div>
-
-        <div>
-          <div className="flex items-baseline justify-between">
-            <Label htmlFor="password">Password</Label>
-            <Link
-              href="/forgot-password"
-              className="font-mono text-meta-sm uppercase text-wine underline-offset-4 hover:underline"
-            >
-              Forgot?
-            </Link>
+      {method === "code" ? (
+        <CodeSignIn
+          next={nextUrl}
+          initialEmail={getValues("email") ?? ""}
+          onUsePassword={() => {
+            setFormError(null);
+            setMethod("password");
+          }}
+        />
+      ) : (
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+          <div>
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              autoComplete="email"
+              invalid={!!errors.email}
+              aria-describedby={errors.email ? "email-error" : undefined}
+              {...register("email")}
+            />
+            <FieldError id="email-error" message={errors.email?.message} />
           </div>
-          <Input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            invalid={!!errors.password}
-            aria-describedby={errors.password ? "password-error" : undefined}
-            {...register("password")}
-          />
-          <FieldError
-            id="password-error"
-            message={errors.password?.message}
-          />
-        </div>
 
-        {formError && (
-          <p
-            role="alert"
-            className="font-mono text-meta-sm uppercase text-wine"
+          <div>
+            <div className="flex items-baseline justify-between">
+              <Label htmlFor="password">Password</Label>
+              <Link
+                href="/forgot-password"
+                className="font-mono text-meta-sm uppercase text-wine underline-offset-4 hover:underline"
+              >
+                Forgot?
+              </Link>
+            </div>
+            <Input
+              id="password"
+              type="password"
+              autoComplete="current-password"
+              invalid={!!errors.password}
+              aria-describedby={errors.password ? "password-error" : undefined}
+              {...register("password")}
+            />
+            <FieldError
+              id="password-error"
+              message={errors.password?.message}
+            />
+          </div>
+
+          {formError && (
+            <p
+              role="alert"
+              className="font-mono text-meta-sm uppercase text-wine"
+            >
+              {formError}
+            </p>
+          )}
+
+          <Button
+            type="submit"
+            size="lg"
+            disabled={isPending}
+            className="w-full"
           >
-            {formError}
-          </p>
-        )}
+            {isPending ? "Signing in…" : "Sign in"}
+          </Button>
 
-        <Button
-          type="submit"
-          size="lg"
-          disabled={isPending}
-          className="w-full"
-        >
-          {isPending ? "Signing in…" : "Sign in"}
-        </Button>
-      </form>
+          <Button
+            type="button"
+            variant="link"
+            onClick={() => {
+              setFormError(null);
+              setMethod("code");
+            }}
+          >
+            Email me a sign-in code instead
+          </Button>
+        </form>
+      )}
 
       <p className="font-mono text-meta-sm uppercase text-ink-muted">
         New here?{" "}
