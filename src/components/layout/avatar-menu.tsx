@@ -52,7 +52,9 @@ export function AvatarMenu({
 
   const handleSignOut = useCallback(async () => {
     const supabase = createClient();
-    await supabase.auth.signOut();
+    // This device only. Supabase's default scope is "global", which also
+    // signs out every other device; that's a separate action in Settings.
+    await supabase.auth.signOut({ scope: "local" });
     setOpen(false);
     // Force server components to re-render with the unauthenticated state.
     router.refresh();
