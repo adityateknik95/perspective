@@ -5,8 +5,8 @@ interface TextareaProps extends ComponentPropsWithoutRef<"textarea"> {
   invalid?: boolean;
 }
 
-// Same visual language as Input — underline-only, no ring, wine border when
-// invalid.
+// Same visual language as Input — underline-only, no ring, danger border
+// when invalid.
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, invalid, rows = 4, ...props }, ref) => (
     <textarea
@@ -15,9 +15,11 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       aria-invalid={invalid || undefined}
       className={cn(
         "block w-full resize-y border-0 border-b bg-transparent py-3 font-body text-reading text-ink placeholder:text-ink-muted focus:outline-none focus:ring-0",
+        // input-border, not rule: the underline is the whole field, so it
+        // needs 3:1 (WCAG 1.4.11). Errors use danger, not the link colour.
         invalid
-          ? "border-wine focus:border-wine"
-          : "border-rule focus:border-ink",
+          ? "border-danger focus:border-danger"
+          : "border-input-border focus:border-ink",
         className,
       )}
       {...props}

@@ -27,7 +27,13 @@ const config: Config = {
           DEFAULT: v("--color-wine"),
           deep: v("--color-wine-deep"),
         },
+        // Dividers only. Form controls use input-border, which meets
+        // WCAG 1.4.11's 3:1 for component boundaries; rule doesn't (1.6-1.8).
         rule: v("--color-rule"),
+        "input-border": v("--color-input-border"),
+        // Error text. Distinct from wine, which is the brand accent and
+        // link colour, so an error never reads as a link.
+        danger: v("--color-danger"),
       },
       fontFamily: {
         display: ["var(--font-fraunces)", "ui-serif", "Georgia", "serif"],

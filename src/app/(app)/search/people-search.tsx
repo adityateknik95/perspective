@@ -113,7 +113,7 @@ export function PeopleSearch({
             placeholder="Search username or display name…"
             maxLength={50}
             className={cn(
-              "block w-full border border-rule bg-cream py-3 pl-10 pr-10 font-body text-reading text-ink placeholder:text-ink-muted",
+              "block w-full border border-input-border bg-cream py-3 pl-10 pr-10 font-body text-reading text-ink placeholder:text-ink-muted",
               "focus:border-ink focus:outline-none focus:ring-0",
             )}
           />

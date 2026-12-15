@@ -142,7 +142,7 @@ export function ResponseComposer({
       {error && (
         <p
           role="alert"
-          className="font-mono text-meta-sm uppercase text-wine"
+          className="font-mono text-meta-sm uppercase text-danger"
         >
           {error}
         </p>

@@ -49,7 +49,7 @@ export function MarkAllButton({ unreadCount }: MarkAllButtonProps) {
         {isPending ? "Marking…" : "Mark all as read"}
       </button>
       {error && (
-        <p role="alert" className="font-mono text-meta-sm uppercase text-wine">
+        <p role="alert" className="font-mono text-meta-sm uppercase text-danger">
           {error}
         </p>
       )}

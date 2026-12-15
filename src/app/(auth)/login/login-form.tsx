@@ -119,7 +119,7 @@ export function LoginForm({ next, oauthError }: LoginFormProps) {
         {formError && (
           <p
             role="alert"
-            className="font-mono text-meta-sm uppercase text-wine"
+            className="font-mono text-meta-sm uppercase text-danger"
           >
             {formError}
           </p>

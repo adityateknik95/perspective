@@ -141,7 +141,7 @@ export function FilmSearch({
         placeholder={placeholder}
         autoFocus={autoFocus}
         disabled={busy}
-        className="block w-full border-0 border-b border-rule bg-transparent py-4 font-body text-reading-lg text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none disabled:opacity-60"
+        className="block w-full border-0 border-b border-input-border bg-transparent py-4 font-body text-reading-lg text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none disabled:opacity-60"
       />
 
       {(loading || error) && (
