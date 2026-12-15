@@ -23,7 +23,7 @@ const bodySizes = [
 
 export default function DesignSystemPage() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-5xl focus:outline-none px-4 py-10 sm:px-6 sm:py-16">
       <header className="mb-12 border-b border-rule pb-8">
         <p className="font-mono text-meta uppercase text-ink-muted">
           Perspective

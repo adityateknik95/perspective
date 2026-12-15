@@ -92,27 +92,32 @@ export function LoginForm({ next, oauthError }: LoginFormProps) {
           <FieldError id="email-error" message={errors.email?.message} />
         </div>
 
-        <div>
-          <div className="flex items-baseline justify-between">
-            <Label htmlFor="password">Password</Label>
-            <Link
-              href="/forgot-password"
-              className="font-mono text-meta-sm uppercase text-wine underline-offset-4 hover:underline"
-            >
-              Forgot?
-            </Link>
-          </div>
+        {/* DOM order is label → input → "Forgot?" → error, so Tab goes
+            email → password → Forgot? (WCAG 2.4.3). The grid keeps
+            "Forgot?" visually on the label row. */}
+        <div className="grid grid-cols-[1fr_auto] items-baseline">
+          <Label htmlFor="password" className="col-start-1 row-start-1">
+            Password
+          </Label>
           <Input
             id="password"
             type="password"
             autoComplete="current-password"
             invalid={!!errors.password}
             aria-describedby={errors.password ? "password-error" : undefined}
+            className="col-span-2 row-start-2"
             {...register("password")}
           />
+          <Link
+            href="/forgot-password"
+            className="col-start-2 row-start-1 font-mono text-meta-sm uppercase text-wine underline-offset-4 hover:underline"
+          >
+            Forgot?
+          </Link>
           <FieldError
             id="password-error"
             message={errors.password?.message}
+            className="col-span-2 row-start-3"
           />
         </div>
 
