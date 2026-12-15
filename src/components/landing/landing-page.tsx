@@ -8,6 +8,7 @@ import { TmdbAttribution } from "@/components/tmdb/tmdb-attribution";
 import { buttonClassName } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { LENSES } from "@/lib/lenses";
+import { numberInWords } from "@/lib/year-in-words";
 import { SmoothScroll } from "./smooth-scroll";
 
 // r3f brings a lot of bundle. Load it lazily, client-side only, so the
@@ -16,6 +17,12 @@ const HeroScene = dynamic(
   () => import("./hero-scene").then((m) => m.HeroScene),
   { ssr: false },
 );
+
+// "Eighteen" today; follows the lens list so the heading can't go stale.
+const lensCountWord = (() => {
+  const w = numberInWords(LENSES.length);
+  return w.charAt(0).toUpperCase() + w.slice(1);
+})();
 
 export function LandingPage() {
   const reduce = useReducedMotion();
@@ -27,11 +34,16 @@ export function LandingPage() {
       <div className="relative overflow-hidden">
         <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-5 sm:gap-6 sm:px-6 sm:py-6">
           <Logo className="text-reading-lg sm:text-display-sm" />
+          {/* Below sm only the logo and the primary CTA fit (at 375px the CTA
+              was clipped by 13px). Sign in is the hero's second button, and
+              the theme follows the OS until the toggle appears at sm. */}
           <nav className="flex items-center gap-2 sm:gap-4">
-            <ThemeToggle />
+            <div className="hidden sm:block">
+              <ThemeToggle />
+            </div>
             <Link
               href="/login"
-              className="whitespace-nowrap font-mono text-meta-sm uppercase text-ink-soft underline-offset-4 hover:text-ink hover:underline"
+              className="hidden whitespace-nowrap font-mono text-meta-sm uppercase text-ink-soft underline-offset-4 hover:text-ink hover:underline sm:inline"
             >
               Sign in
             </Link>
@@ -44,8 +56,10 @@ export function LandingPage() {
           </nav>
         </header>
 
-        {/* Hero */}
-        <section className="relative mx-auto flex min-h-[calc(100vh-6rem)] max-w-6xl flex-col justify-center px-4 pb-20 pt-12 sm:px-6 sm:pb-24 sm:pt-16">
+        <main id="main-content" tabIndex={-1} className="focus:outline-none">
+        {/* Hero. Shorter than a full viewport so the lenses band peeks above
+            the fold instead of leaving an empty band under the CTAs. */}
+        <section className="relative mx-auto flex min-h-[calc(80svh-6rem)] max-w-6xl flex-col justify-center px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-16">
           <HeroScene />
 
           <motion.p
@@ -94,7 +108,7 @@ export function LandingPage() {
               href="/login"
               className={buttonClassName("secondary", "lg", "justify-center")}
             >
-              I have an account
+              Sign in
             </Link>
           </motion.div>
         </section>
@@ -106,7 +120,7 @@ export function LandingPage() {
               The lenses
             </p>
             <h2 className="mt-4 max-w-2xl font-display text-display-md text-ink sm:text-display-lg">
-              Thirteen ways to file a feeling
+              {lensCountWord} ways to file a feeling
               <span className="italic">.</span>
             </h2>
             <p className="mt-5 max-w-prose font-body text-reading text-ink-soft">
@@ -131,9 +145,15 @@ export function LandingPage() {
                     hidden: { opacity: 0, y: 8 },
                     visible: { opacity: 1, y: 0 },
                   }}
-                  className="border border-rule bg-cream px-4 py-2 font-mono text-meta-sm uppercase text-ink"
                 >
-                  {lens}
+                  {/* Real links to each lens page: the chips looked like
+                      buttons but did nothing. */}
+                  <Link
+                    href={`/lens/${lens}`}
+                    className="inline-block border border-input-border bg-cream px-4 py-2 font-mono text-meta-sm uppercase text-ink transition-colors hover:border-wine hover:bg-wine hover:text-cream"
+                  >
+                    {lens}
+                  </Link>
                 </motion.li>
               ))}
             </motion.ul>
@@ -193,16 +213,13 @@ export function LandingPage() {
             </div>
           </div>
         </section>
+        </main>
 
         <footer className="border-t border-rule">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 font-mono text-meta-sm uppercase text-ink-muted sm:flex-row sm:items-center sm:px-6">
-            <Logo className="text-reading-lg sm:text-display-sm" />
-            <Link
-              href="/design-system"
-              className="text-ink-soft underline-offset-4 hover:text-ink hover:underline"
-            >
-              Design system
-            </Link>
+            {/* normal-case: the row is uppercase mono, but the wordmark keeps
+                its own treatment ("Perspective." as in the header). */}
+            <Logo className="normal-case tracking-tight text-reading-lg" />
             <Link href="/terms" className="text-ink-soft underline-offset-4 hover:text-ink hover:underline">
               Terms
             </Link>

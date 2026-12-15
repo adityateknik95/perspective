@@ -41,15 +41,21 @@ export async function AppHeader() {
         </Link>
 
         <nav className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {/* Signed out on a phone, only Sign in and the primary CTA fit next
+              to the logo (at 320px the logo was squeezed to nothing). Search
+              and the theme toggle return at sm; signed in, they always show.
+              Under 360px Sign in goes too — the signup page links to it. */}
           <Link
             href="/search"
             aria-label="Find people"
             title="Find people"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-cream-deep hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+            className={`${profile ? "inline-flex" : "hidden sm:inline-flex"} h-9 w-9 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-cream-deep hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine focus-visible:ring-offset-2 focus-visible:ring-offset-cream`}
           >
             <Search size={18} strokeWidth={1.75} aria-hidden />
           </Link>
-          <ThemeToggle />
+          <div className={profile ? "contents" : "hidden sm:contents"}>
+            <ThemeToggle />
+          </div>
           {profile ? (
             <>
               <NotificationsBell />
@@ -63,7 +69,7 @@ export async function AppHeader() {
             <>
               <Link
                 href="/login"
-                className="whitespace-nowrap font-mono text-meta-sm uppercase text-ink-soft underline-offset-4 hover:text-ink hover:underline"
+                className="hidden whitespace-nowrap font-mono text-meta-sm uppercase text-ink-soft underline-offset-4 hover:text-ink hover:underline min-[360px]:inline"
               >
                 Sign in
               </Link>
