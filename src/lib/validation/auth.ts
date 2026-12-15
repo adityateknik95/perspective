@@ -20,6 +20,23 @@ export const loginSchema = z.object({
 });
 export type LoginInput = z.infer<typeof loginSchema>;
 
+// Email sign-in codes. Supabase's code length is configurable (6-10 digits,
+// default 6), so accept the whole range; spaces are stripped because people
+// paste codes like "123 456".
+export const loginCodeRequestSchema = z.object({
+  email: z.string().trim().email("Enter a valid email."),
+});
+export type LoginCodeRequestInput = z.infer<typeof loginCodeRequestSchema>;
+
+export const loginCodeVerifySchema = z.object({
+  email: z.string().trim().email("Enter a valid email."),
+  code: z
+    .string()
+    .transform((v) => v.replace(/\s+/g, ""))
+    .pipe(z.string().regex(/^\d{6,10}$/, "Enter the code from your email.")),
+});
+export type LoginCodeVerifyInput = z.input<typeof loginCodeVerifySchema>;
+
 export const forgotPasswordSchema = z.object({
   email: z.string().trim().email("Enter a valid email."),
 });
