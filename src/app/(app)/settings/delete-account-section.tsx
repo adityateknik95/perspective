@@ -82,7 +82,7 @@ export function DeleteAccountSection({ username }: DeleteAccountSectionProps) {
             <FieldError id="delete-confirmation-error" message={fieldError} />
           </div>
           {error && !fieldError && (
-            <p role="alert" className="font-mono text-meta-sm uppercase text-wine">
+            <p role="alert" className="font-mono text-meta-sm uppercase text-danger">
               {error}
             </p>
           )}

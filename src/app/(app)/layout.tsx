@@ -12,7 +12,10 @@ export default function AppLayout({
   return (
     <div className="flex min-h-screen flex-col">
       <AppHeader />
-      <main className="flex-1">{children}</main>
+      {/* tabIndex -1 lets the skip link move focus here, not just scroll. */}
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+        {children}
+      </main>
       <SiteFooter />
     </div>
   );

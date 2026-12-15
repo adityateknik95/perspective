@@ -34,6 +34,14 @@ export default function RootLayout({
         <ThemeScript />
       </head>
       <body className="min-h-screen bg-cream font-body text-ink antialiased">
+        {/* First tab stop on every page (WCAG 2.4.1). Hidden until focused;
+            every layout's <main> carries id="main-content". */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:font-mono focus:text-meta-sm focus:uppercase focus:text-cream"
+        >
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

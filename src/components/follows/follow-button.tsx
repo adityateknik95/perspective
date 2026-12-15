@@ -89,7 +89,7 @@ export function FollowButton({
       {errorMsg && (
         <p
           role="alert"
-          className="font-mono text-meta-sm uppercase text-wine"
+          className="font-mono text-meta-sm uppercase text-danger"
         >
           {errorMsg}
         </p>

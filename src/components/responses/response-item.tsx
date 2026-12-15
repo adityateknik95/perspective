@@ -234,7 +234,7 @@ export function ResponseItem({
         {error && (
           <p
             role="alert"
-            className="mt-2 font-mono text-meta-sm uppercase text-wine"
+            className="mt-2 font-mono text-meta-sm uppercase text-danger"
           >
             {error}
           </p>

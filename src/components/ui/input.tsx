@@ -12,9 +12,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       aria-invalid={invalid || undefined}
       className={cn(
         "block w-full border-0 border-b bg-transparent py-3 font-body text-reading text-ink placeholder:text-ink-muted focus:outline-none focus:ring-0",
+        // input-border, not rule: the underline is the whole field, so it
+        // needs 3:1 (WCAG 1.4.11). Errors use danger, not the link colour.
         invalid
-          ? "border-wine focus:border-wine"
-          : "border-rule focus:border-ink",
+          ? "border-danger focus:border-danger"
+          : "border-input-border focus:border-ink",
         className,
       )}
       {...props}

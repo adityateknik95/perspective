@@ -28,6 +28,10 @@
     --color-wine: 107 31 43;
     --color-wine-deep: 74 21 32;
     --color-rule: 201 190 168;
+    /* Semantic tokens. Contrast floors are pinned by
+       src/lib/theme-contrast.test.ts — don't nudge these without it. */
+    --color-input-border: 133 121 98; /* #857962 — 3.23:1 on cream-deep, 3.61 on cream (WCAG 1.4.11 needs 3) */
+    --color-danger: 163 38 43;        /* #A3262B — error text, 5.5:1+ on both surfaces */
   }
 
   [data-theme="dark"] {
@@ -35,10 +39,15 @@
     --color-cream-deep: 34 28 23;
     --color-ink: 236 228 213;
     --color-ink-soft: 195 184 168;
-    --color-ink-muted: 140 128 112;
+    --color-ink-muted: 149 137 118; /* #958976 — 4.9:1 on cream-deep (140 128 112 was 4.36) */
     --color-wine: 198 96 116;
-    --color-wine-deep: 178 76 96;
+    /* "deep" means the pressed/hover step, not literally darker: in dark
+       mode the hover lifts toward the light (a darker hover dropped the
+       primary button to 3.63:1 against its dark label). */
+    --color-wine-deep: 214 122 140; /* #D67A8C — 6.2:1 under cream text */
     --color-rule: 71 63 55;
+    --color-input-border: 122 110 98; /* #7A6E62 — 3.40:1 on cream-deep */
+    --color-danger: 238 127 122;      /* #EE7F7A */
   }
 
   html {
@@ -56,6 +65,15 @@
   body {
     font-feature-settings: "kern", "liga", "onum";
     @apply bg-cream text-ink;
+  }
+
+  /* Text links get the same wine focus ring as buttons. Buttons and
+     button-styled links set their own ring and focus-visible:outline-none,
+     which wins over this base-layer rule. */
+  a:focus-visible {
+    outline: 2px solid rgb(var(--color-wine));
+    outline-offset: 3px;
+    border-radius: 1px;
   }
 
   ::selection {

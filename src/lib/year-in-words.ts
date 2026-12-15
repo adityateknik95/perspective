@@ -45,6 +45,13 @@ function twoDigitWords(n: number): string {
   return o === 0 ? TENS[t] : `${TENS[t]} ${ONES[o]}`;
 }
 
+// 0–99 in words ("eighteen", "forty two"); numerals outside that range.
+// Lets copy like "Eighteen ways to file a feeling" follow the data.
+export function numberInWords(n: number): string {
+  if (!Number.isInteger(n) || n < 0 || n > 99) return String(n);
+  return twoDigitWords(n);
+}
+
 export function yearInWords(year: number): string {
   if (!Number.isInteger(year) || year < 1900 || year > 2099) {
     return String(year);

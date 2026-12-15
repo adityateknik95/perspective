@@ -1,20 +1,11 @@
 import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
+import { COLOR_TOKENS } from "./tokens";
 
 export const metadata = {
   title: "Design system",
 };
 
-const colors = [
-  { name: "cream", hex: "#F2EBDD", note: "background" },
-  { name: "cream-deep", hex: "#E8DFCC", note: "surface" },
-  { name: "ink", hex: "#1A1512", note: "primary text" },
-  { name: "ink-soft", hex: "#3A322C", note: "secondary text" },
-  { name: "ink-muted", hex: "#6B5E52", note: "tertiary text" },
-  { name: "wine", hex: "#6B1F2B", note: "accent · brand" },
-  { name: "wine-deep", hex: "#4A1520", note: "accent hover" },
-  { name: "rule", hex: "#C9BEA8", note: "borders · dividers" },
-];
 
 const displaySizes = [
   { className: "text-display-2xl", label: "Display 2xl · 72px" },
@@ -32,7 +23,7 @@ const bodySizes = [
 
 export default function DesignSystemPage() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-5xl focus:outline-none px-4 py-10 sm:px-6 sm:py-16">
       <header className="mb-12 border-b border-rule pb-8">
         <p className="font-mono text-meta uppercase text-ink-muted">
           Perspective
@@ -56,19 +47,30 @@ export default function DesignSystemPage() {
       </Section>
 
       <Section title="Color">
+        <p className="mb-6 max-w-prose font-body text-reading-sm text-ink-soft">
+          Each token has a light and a dark value (left and right). Use{" "}
+          <code className="font-mono">rule</code> for dividers and{" "}
+          <code className="font-mono">input-border</code> for anything a user
+          interacts with; errors use <code className="font-mono">danger</code>,
+          never the brand wine. Radius is 0 everywhere: square corners are part
+          of the look.
+        </p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
-          {colors.map((c) => (
+          {COLOR_TOKENS.map((c) => (
             <div key={c.name} className="border border-rule">
-              <div
-                className="aspect-[4/3] border-b border-rule"
-                style={{ backgroundColor: c.hex }}
-              />
+              <div className="flex aspect-[4/3] border-b border-rule">
+                <div className="flex-1" style={{ backgroundColor: c.light }} />
+                <div className="flex-1" style={{ backgroundColor: c.dark }} />
+              </div>
               <div className="px-3 py-2">
                 <p className="font-mono text-meta-sm uppercase text-ink">
                   {c.name}
                 </p>
                 <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-wider text-ink-muted">
-                  {c.hex} · {c.note}
+                  {c.light} · {c.dark}
+                </p>
+                <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-wider text-ink-muted">
+                  {c.note}
                 </p>
               </div>
             </div>

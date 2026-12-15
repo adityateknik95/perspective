@@ -159,7 +159,7 @@ export function OwnerActions({
       {error && (
         <p
           role="alert"
-          className="absolute right-0 top-full mt-1 w-52 font-mono text-meta-sm uppercase text-wine"
+          className="absolute right-0 top-full mt-1 w-52 font-mono text-meta-sm uppercase text-danger"
         >
           {error}
         </p>

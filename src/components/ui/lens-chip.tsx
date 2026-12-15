@@ -26,8 +26,8 @@ export function LensChip({ lens, selected, disabled, onToggle }: LensChipProps) 
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine focus-visible:ring-offset-2 focus-visible:ring-offset-cream",
         selected
           ? "border-wine bg-wine text-cream hover:bg-wine-deep"
-          : "border-rule text-ink hover:border-ink-soft hover:bg-cream-deep",
-        !selected && disabled && "cursor-not-allowed opacity-40 hover:border-rule hover:bg-transparent",
+          : "border-input-border text-ink hover:border-ink-soft hover:bg-cream-deep",
+        !selected && disabled && "cursor-not-allowed opacity-40 hover:border-input-border hover:bg-transparent",
       )}
     >
       <span aria-hidden>{selected ? "\u2022" : "\u00b7"}</span>

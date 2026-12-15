@@ -47,12 +47,20 @@ function useThemePalette(): Palette {
 // without being literal about it. Colors read as cream/wine against the
 // page. Restrained on purpose — this is a reading product, not a demo.
 export function HeroScene() {
-  // Defer mount until after hydration so SSR stays clean and the canvas
-  // doesn't fight for main-thread time during first paint.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // Mount after hydration (SSR stays clean, the canvas doesn't compete with
+  // first paint) and only from md up. On phones the frames sat behind the
+  // hero copy, faint in dark mode and in the way in light; not rendering
+  // the canvas there also spares phones a WebGL context.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setWide(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   const palette = useThemePalette();
-  if (!mounted) return null;
+  if (!wide) return null;
 
   return (
     <div
@@ -61,7 +69,7 @@ export function HeroScene() {
       // not behind the text. Low opacity + a long left-fade so they read as
       // atmosphere rather than illustration — the headline is the subject,
       // this is the room it sits in. Mask collapses gracefully on mobile.
-      className="pointer-events-none absolute inset-y-0 -z-10 right-0 w-full opacity-35 [mask-image:linear-gradient(to_right,transparent,black_55%,black)] md:left-1/2 md:w-1/2 md:opacity-45"
+      className="pointer-events-none absolute inset-y-0 -z-10 left-1/2 right-0 w-1/2 opacity-45 [mask-image:linear-gradient(to_right,transparent,black_55%,black)]"
     >
       <Canvas
         dpr={[1, 1.5]}
